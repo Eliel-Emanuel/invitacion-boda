@@ -1,0 +1,61 @@
+.date__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem;
+}
+.date__when {
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+.date__time {
+  margin-top: 0.25rem;
+  font-style: italic;
+}
+.date__today {
+  margin-top: 2rem;
+  font-family: var(--font-display);
+  font-size: 3rem;
+}
+
+/* ---------- Cuenta regresiva ---------- */
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 2.25rem 0;
+  border-block: 1px solid color-mix(in srgb, var(--sand) 45%, transparent);
+}
+.countdown__cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.25rem 0.25rem;
+}
+.countdown__cell + .countdown__cell {
+  border-left: 1px solid color-mix(in srgb, var(--sand) 45%, transparent);
+}
+.countdown__value {
+  font-size: clamp(2.1rem, 9vw, 3.75rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.countdown__label {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  font-style: italic;
+}
+
+.date__photo {
+  margin: 0;
+  aspect-ratio: 4 / 3;
+}
+
+@media (min-width: 900px) {
+  .date__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 5rem;
+    align-items: center;
+  }
+  .date__photo {
+    aspect-ratio: 4 / 5;
+  }
+}

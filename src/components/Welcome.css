@@ -1,0 +1,43 @@
+.welcome__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "text text"
+    "main side";
+  gap: 2.5rem 1rem;
+  align-items: start;
+}
+.welcome__text {
+  grid-area: text;
+}
+.welcome__main {
+  grid-area: main;
+  margin: 0;
+  aspect-ratio: 3 / 4;
+}
+.welcome__side {
+  grid-area: side;
+  margin: 3rem 0 0;
+  aspect-ratio: 3 / 4;
+}
+
+@media (min-width: 900px) {
+  .welcome__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-areas:
+      "main main main main main . text text text text text text"
+      "main main main main main . . side side side side .";
+    gap: 0 1.5rem;
+  }
+  .welcome__text {
+    align-self: center;
+  }
+  .welcome__main {
+    aspect-ratio: 4 / 5;
+  }
+  .welcome__side {
+    margin: 3rem 0 0;
+    aspect-ratio: 3 / 4;
+    align-self: end;
+  }
+}

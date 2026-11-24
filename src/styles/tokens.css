@@ -1,0 +1,35 @@
+/* Variables de diseno: colores, tipografia, espacios. */
+:root {
+  /* Paleta (la definida para la boda) */
+  --sand: #e5d4ca;   /* color principal / fondo */
+  --wine: #992d3c;   /* textos */
+  --forest: #02403a; /* enfasis y cortes entre secciones */
+
+  /* Tonos derivados de la paleta (sin agregar colores nuevos) */
+  --sand-light: color-mix(in srgb, var(--sand) 55%, white);
+  --sand-deep: color-mix(in srgb, var(--sand) 82%, var(--wine));
+  --line: color-mix(in srgb, var(--wine) 38%, transparent);
+
+  /* Tipografia */
+  --font-display: "Italianno", "Snell Roundhand", cursive;
+  --font-body: "Athelas", Georgia, "Times New Roman", serif;
+
+  /* Escala de texto (el cuerpo parte de 18 px para lectura comoda) */
+  --text-body: 1.125rem;
+  --text-small: 1rem;
+  --text-display: clamp(4.5rem, 20vw, 8.5rem);
+  --text-title: clamp(3.5rem, 12.5vw, 6rem);
+
+  /* Espacios y medidas */
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+  --section-space: clamp(4.5rem, 11vw, 8.5rem);
+  --header-h: 4.25rem;
+  --max-w: 1200px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@media (min-width: 900px) {
+  :root {
+    --header-h: 5rem;
+  }
+}

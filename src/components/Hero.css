@@ -1,0 +1,119 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100svh;
+  padding: calc(var(--header-h) + 2rem) var(--gutter) 3rem;
+  color: var(--sand);
+  overflow: hidden;
+  background: var(--forest);
+}
+
+.hero__picture,
+.hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero__img {
+  object-fit: cover;
+  object-position: 50% 35%;
+  /* Unico movimiento de la portada: el aire de la foto se asienta al cargar */
+  animation: hero-settle 2.4s var(--ease) both;
+}
+
+/* Degradado para que el texto se lea sobre cualquier foto */
+.hero__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--forest) 92%, transparent) 0%,
+    color-mix(in srgb, var(--forest) 55%, transparent) 38%,
+    transparent 72%
+  );
+}
+
+.hero__content {
+  position: relative;
+  width: 100%;
+  max-width: var(--max-w);
+  margin-inline: auto;
+  animation: hero-text 1.4s 0.5s var(--ease) both;
+}
+
+.hero__names {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.35em;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-display);
+  line-height: 1;
+  font-synthesis: none;
+}
+
+.hero__date {
+  margin-top: 1.5rem;
+  font-size: 1.375rem;
+  letter-spacing: 0.04em;
+}
+.hero__place {
+  margin-top: 0.25rem;
+  font-style: italic;
+}
+.hero__actions {
+  margin-top: 2rem;
+}
+
+@media (min-width: 900px) {
+  .hero {
+    padding-bottom: 5rem;
+  }
+  /* En pantallas anchas la pareja queda a la derecha; el texto, a la izquierda */
+  .hero__img {
+    object-position: 70% 50%;
+  }
+  .hero__shade {
+    background: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--forest) 82%, transparent) 0%,
+      color-mix(in srgb, var(--forest) 45%, transparent) 38%,
+      transparent 62%
+    );
+  }
+  .hero__content {
+    max-width: calc(var(--max-w));
+  }
+  .hero__names {
+    flex-direction: column;
+    gap: 0;
+    max-width: 8em;
+  }
+  .hero__amp {
+    padding-left: 0.6em;
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    transform: scale(1.05);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes hero-text {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
