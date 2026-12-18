@@ -1,39 +1,27 @@
 /**
- * DressCode
- * Codigo de vestimenta. Una palabra grande, una indicacion concreta y
- * dos fotos que muestran la estetica del evento.
+ * DressCode — mesa del PSD con "Dress code" / "Elegante"
+ * (en el archivo la mesa se llama "Lugar", pero su contenido es el dress code).
+ * Fondo bordo, foto color 693 x 1041 px y titulos crema que se superponen
+ * a los bordes superior e inferior de la foto.
  */
 import Picture from "./Picture";
 import "./DressCode.css";
 
 export default function DressCode() {
   return (
-    <section id="vestimenta" className="section dress">
-      <div className="container dress__grid">
-        <div className="dress__body">
-          <h2 className="title">Vestimenta</h2>
-          <hr className="rule" />
-          <p className="dress__word">Elegante</p>
-          <p>
-            Trajes oscuros y vestidos largos o de cóctel. Te pedimos evitar el
-            blanco y los tonos marfil.
-          </p>
-        </div>
-
-        <figure className="dress__a">
+    <section id="dress-code" className="board board--bordo dress" aria-labelledby="dress-title">
+      <div className="dress__stack reveal">
+        <h2 id="dress-title" className="dress__title">
+          Dress code
+        </h2>
+        <div className="dress__photo">
           <Picture
             name="vestimenta"
-            alt="Los novios bailando en la galería"
-            sizes="(min-width: 900px) 28vw, 45vw"
+            alt="Candela y Eliel caminando de la mano por una terraza"
+            sizes="(min-width: 600px) 430px, 64vw"
           />
-        </figure>
-        <figure className="dress__b">
-          <Picture
-            name="detalle"
-            alt="Retrato de los novios frente a la arquitectura del lugar"
-            sizes="(min-width: 900px) 24vw, 45vw"
-          />
-        </figure>
+        </div>
+        <p className="dress__word">Elegante</p>
       </div>
     </section>
   );

@@ -1,75 +1,60 @@
 /**
- * Venue
- * Lugar del evento: direccion, mapa incrustado y botones para abrir el
- * destino en Google Maps o Apple Maps. En dispositivos Apple se destaca
- * Apple Maps; en el resto, Google Maps.
+ * Venue — seccion "Lugar" (no tiene mesa propia en el PSD).
+ * Se arma con el lenguaje de "Fecha y hora" (antetitulo Italianno +
+ * titulo Athelas Bold Italic) y la foto B/N enmarcada de "Seccion 2".
+ * El boton, la foto y la direccion abren la app de mapas del invitado.
  */
 import { eventConfig } from "../config/eventConfig";
-import { googleMapsUrl, appleMapsUrl, mapEmbedUrl, isAppleDevice } from "../utils/maps";
+import { primaryMapUrl, googleMapsUrl } from "../utils/maps";
+import { isApple } from "../utils/device";
 import Picture from "./Picture";
+import { PinIcon } from "./Icons";
 import "./Venue.css";
 
 export default function Venue() {
   const { lugar } = eventConfig;
-  const apple = isAppleDevice();
-
-  const google = (
-    <a
-      key="g"
-      className={`btn ${apple ? "btn--ghost" : ""}`}
-      href={googleMapsUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Abrir en Google Maps
-    </a>
-  );
-  const appleBtn = (
-    <a
-      key="a"
-      className={`btn ${apple ? "" : "btn--ghost"}`}
-      href={appleMapsUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Abrir en Apple Maps
-    </a>
-  );
+  const mapUrl = primaryMapUrl();
+  const apple = isApple();
 
   return (
-    <section id="lugar" className="section venue">
-      <div className="container venue__grid">
-        <figure className="venue__photo">
-          <Picture
-            name="lugar"
-            alt="Los novios junto a la balaustrada frente al río"
-            sizes="(min-width: 900px) 50vw, 100vw"
-          />
-        </figure>
+    <section id="lugar" className="board venue" aria-labelledby="venue-title">
+      <p className="t-script venue__kicker reveal">Te esperamos en</p>
+      <h2 id="venue-title" className="t-display venue__name reveal">
+        Rodizio
+        <br />
+        Campo Luján
+      </h2>
 
-        <div className="venue__body">
-          <h2 className="title">Lugar</h2>
-          <hr className="rule" />
-          <p className="venue__name">{lugar.nombre}</p>
-          <p>
-            {lugar.direccion}
-            <br />
-            {lugar.localidad}
-          </p>
-          <div className="btn-row venue__actions">
-            {apple ? [appleBtn, google] : [google, appleBtn]}
-          </div>
-        </div>
+      <a
+        className="frame venue__photo reveal"
+        href={mapUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Abrir ${lugar.nombre} en el mapa`}
+      >
+        <Picture
+          name="lugar"
+          alt=""
+          sizes="(min-width: 600px) 360px, 60vw"
+        />
+      </a>
 
-        <div className="venue__map">
-          <iframe
-            title={`Mapa de ${lugar.nombre}`}
-            src={mapEmbedUrl}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            allowFullScreen
-          />
-        </div>
+      <address className="t-body venue__address reveal">
+        {lugar.direccion}
+        <br />
+        {lugar.localidad}
+      </address>
+
+      <div className="venue__actions reveal">
+        <a className="btn" href={mapUrl} target="_blank" rel="noopener noreferrer">
+          <PinIcon />
+          Cómo llegar
+        </a>
+        {apple && (
+          <a className="link" href={googleMapsUrl} target="_blank" rel="noopener noreferrer">
+            Prefiero Google Maps
+          </a>
+        )}
       </div>
     </section>
   );

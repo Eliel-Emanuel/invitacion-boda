@@ -1,35 +1,34 @@
-/* Variables de diseno: colores, tipografia, espacios. */
+/**
+ * Variables de diseno, tomadas del archivo "modelo invitacion.psd".
+ *
+ * Colores: convertidos desde el CMYK del PSD con su perfil (Coated FOGRA39),
+ * tal como los muestra Photoshop.
+ *
+ * Unidad --u: equivale a 1 px de la mesa de trabajo (1080 x 1920).
+ * Toda medida se escribe como calc(N * var(--u)), con N = pixeles del PSD,
+ * asi el diseno conserva sus proporciones exactas en cualquier pantalla:
+ *  - en celulares la mesa ocupa el ancho de la pantalla;
+ *  - en pantallas anchas la mesa ocupa el alto y queda centrada.
+ */
 :root {
-  /* Paleta (la definida para la boda) */
-  --sand: #e5d4ca;   /* color principal / fondo */
-  --wine: #992d3c;   /* textos */
-  --forest: #02403a; /* enfasis y cortes entre secciones */
+  /* Paleta del PSD */
+  --white: #ffffff;  /* fondo de las mesas claras */
+  --wine: #861816;   /* textos y logos sobre blanco */
+  --bordo: #4a1111;  /* fondo de "Dress code" */
+  --cream: #fbf5e5;  /* textos sobre bordo */
 
-  /* Tonos derivados de la paleta (sin agregar colores nuevos) */
-  --sand-light: color-mix(in srgb, var(--sand) 55%, white);
-  --sand-deep: color-mix(in srgb, var(--sand) 82%, var(--wine));
-  --line: color-mix(in srgb, var(--wine) 38%, transparent);
+  /* Tipografias del PSD */
+  --font-script: "Italianno", "Snell Roundhand", cursive;
+  --font-serif: "Athelas", "Iowan Old Style", Georgia, serif;
 
-  /* Tipografia */
-  --font-display: "Italianno", "Snell Roundhand", cursive;
-  --font-body: "Athelas", Georgia, "Times New Roman", serif;
+  /* Unidad de mesa de trabajo */
+  --u: clamp(0.3px, min(100vw / 1080, 100vh / 1920), 0.62px);
 
-  /* Escala de texto (el cuerpo parte de 18 px para lectura comoda) */
-  --text-body: 1.125rem;
-  --text-small: 1rem;
-  --text-display: clamp(4.5rem, 20vw, 8.5rem);
-  --text-title: clamp(3.5rem, 12.5vw, 6rem);
-
-  /* Espacios y medidas */
-  --gutter: clamp(1.25rem, 5vw, 3rem);
-  --section-space: clamp(4.5rem, 11vw, 8.5rem);
-  --header-h: 4.25rem;
-  --max-w: 1200px;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
-@media (min-width: 900px) {
+@supports (height: 1svh) {
   :root {
-    --header-h: 5rem;
+    --u: clamp(0.3px, min(100vw / 1080, 100svh / 1920), 0.62px);
   }
 }

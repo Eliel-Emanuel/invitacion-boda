@@ -1,4 +1,7 @@
-/* Reset minimo, elementos base y piezas compartidas (contenedor, botones, titulos). */
+/**
+ * Reset, mesa de trabajo (.board) y piezas compartidas:
+ * tipos de texto del PSD, foto enmarcada y botones.
+ */
 *,
 *::before,
 *::after {
@@ -8,53 +11,59 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: var(--header-h);
 }
 
 body {
   margin: 0;
-  background: var(--sand);
+  background: var(--white);
   color: var(--wine);
-  font-family: var(--font-body);
-  font-size: var(--text-body);
-  line-height: 1.65;
+  font-family: var(--font-serif);
+  font-style: italic;
+  line-height: 1.15;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: hidden;
 }
 
 body.is-locked {
   overflow: hidden;
 }
 
-img {
+img,
+svg {
   display: block;
   max-width: 100%;
-  height: auto;
 }
 
 h1,
 h2,
 h3,
-p {
+p,
+figure {
   margin: 0;
 }
 
-p {
-  max-width: 34rem;
+h1,
+h2,
+h3 {
+  font-weight: inherit;
 }
 
 a {
   color: inherit;
 }
 
-/* Foco visible para quienes navegan con teclado */
-:focus-visible {
-  outline: 3px solid var(--forest);
-  outline-offset: 3px;
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
 }
-.on-dark :focus-visible,
-.hero :focus-visible {
-  outline-color: var(--sand);
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
 }
 
 .sr-only {
@@ -69,134 +78,181 @@ a {
   border: 0;
 }
 
-/* ---------- Estructura compartida ---------- */
-.section {
-  padding: var(--section-space) var(--gutter);
+/* ---------- Mesa de trabajo ---------- */
+/* Cada seccion es una mesa de 1080 x 1920 centrada en la pantalla. */
+.board {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: max(calc(1920 * var(--u)), 100vh);
+  min-height: max(calc(1920 * var(--u)), 100svh);
+  padding: calc(200 * var(--u)) 0;
+  text-align: center;
+  overflow: hidden;
 }
 
-.container {
-  width: 100%;
-  max-width: var(--max-w);
-  margin-inline: auto;
+.board--bordo {
+  background: var(--bordo);
+  color: var(--cream);
 }
 
-.on-dark {
-  background: var(--forest);
-  color: var(--sand);
+.board__inner {
+  width: calc(1080 * var(--u));
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-/* ---------- Titulos ---------- */
-.title {
-  font-family: var(--font-display);
+/* ---------- Tipos de texto del PSD ---------- */
+/* Titulo caligrafico grande: "Queremos que seas parte" (Italianno 243) */
+.t-script-xl {
+  font-family: var(--font-script);
+  font-style: normal;
   font-weight: 400;
-  font-size: var(--text-title);
-  line-height: 0.95;
-  font-synthesis: none;
+  font-size: calc(243 * var(--u));
+  line-height: 0.79; /* interlineado 192 */
 }
 
-.rule {
-  width: 4rem;
-  height: 1px;
-  margin: 1.75rem 0;
-  border: 0;
-  background: currentColor;
-  opacity: 0.6;
+/* Antetitulo caligrafico: "Reservá este día" (Italianno 102) */
+.t-script {
+  font-family: var(--font-script);
+  font-style: normal;
+  font-weight: 400;
+  font-size: calc(102 * var(--u));
+  line-height: 1;
+}
+
+/* Titulo serif destacado: "20 de febrero de 2027" (Athelas Bold Italic 170) */
+.t-display {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: calc(170 * var(--u));
+  line-height: 1.035; /* interlineado 176 */
+}
+
+/* Texto principal (Athelas Italic 66) */
+.t-body {
+  font-size: max(calc(66 * var(--u)), 19px);
+  line-height: 1.15;
+}
+
+/* Texto chico: epigrafes (Athelas Italic 42) */
+.t-caption {
+  font-size: max(calc(42 * var(--u)), 16px);
+  line-height: 1.2;
+}
+
+/* ---------- Foto enmarcada (estilo "Seccion 2") ---------- */
+.frame {
+  width: calc(866 * var(--u));
+  max-width: 100%;
+}
+
+.frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
 }
 
 /* ---------- Botones ---------- */
+/* No existen en el PSD: se crean con su tipografia y paleta. */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 3.25rem;
-  padding: 0 1.9rem;
-  border: 1px solid var(--wine);
+  gap: 0.6em;
+  min-height: 54px;
+  padding: 0.55em 1.6em;
+  border: 1.5px solid var(--wine);
+  border-radius: 999px;
   background: var(--wine);
-  color: var(--sand);
-  font-family: var(--font-body);
-  font-size: 1.0625rem;
-  letter-spacing: 0.03em;
+  color: var(--white);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: max(calc(48 * var(--u)), 18px);
+  line-height: 1.1;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.3s var(--ease), color 0.3s var(--ease),
-    border-color 0.3s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease),
+    transform 0.25s var(--ease);
 }
+
 .btn:hover {
-  background: transparent;
+  background: var(--white);
   color: var(--wine);
 }
+
+.btn:active {
+  transform: scale(0.98);
+}
+
 .btn:disabled {
   opacity: 0.6;
-  cursor: wait;
+  cursor: progress;
 }
 
-.btn--ghost {
+.btn svg {
+  width: 1.05em;
+  height: 1.05em;
+  flex: none;
+}
+
+.btn--outline {
   background: transparent;
   color: var(--wine);
 }
-.btn--ghost:hover {
+
+.btn--outline:hover {
   background: var(--wine);
-  color: var(--sand);
+  color: var(--white);
 }
 
-.btn--forest {
-  background: var(--forest);
-  border-color: var(--forest);
-  color: var(--sand);
+.board--bordo .btn {
+  border-color: var(--cream);
+  background: var(--cream);
+  color: var(--bordo);
 }
-.btn--forest:hover {
+
+.board--bordo .btn:hover {
   background: transparent;
-  color: var(--forest);
+  color: var(--cream);
 }
 
-/* Botones sobre fondos oscuros */
-.btn--sand {
-  background: var(--sand);
-  border-color: var(--sand);
-  color: var(--wine);
-}
-.btn--sand:hover {
-  background: transparent;
-  color: var(--sand);
-}
-.btn--sand-ghost {
-  background: transparent;
-  border-color: var(--sand);
-  color: var(--sand);
-}
-.btn--sand-ghost:hover {
-  background: var(--sand);
-  color: var(--forest);
-}
-
-.btn-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.875rem;
-}
-
-/* Enlace de texto subrayado */
+/* Enlace de texto secundario (alternativas a la accion principal) */
 .link {
-  text-underline-offset: 0.3em;
+  display: inline-block;
+  padding: 10px 4px;
+  font-size: max(calc(40 * var(--u)), 17px);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
   text-decoration-thickness: 1px;
 }
 
-/* Imagenes de la galeria editorial */
-.photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+/* ---------- Aparicion suave al hacer scroll ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

@@ -1,45 +1,43 @@
-.dress {
-  background: var(--sand-light);
-}
-.dress__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-areas:
-    "body body"
-    "a b";
-  gap: 2.5rem 1rem;
-}
-.dress__body {
-  grid-area: body;
-}
-.dress__a,
-.dress__b {
-  margin: 0;
-  aspect-ratio: 2 / 3;
-}
-.dress__a {
-  grid-area: a;
-}
-.dress__b {
-  grid-area: b;
-  margin-top: 3rem;
-}
-.dress__word {
-  margin-bottom: 1rem;
-  font-family: var(--font-display);
-  font-size: clamp(3.75rem, 14vw, 5.5rem);
-  line-height: 1;
-  color: var(--forest);
+/*
+ * Posiciones calculadas con las metricas de las fuentes para coincidir
+ * con el PSD: linea base de "Dress code" 36 px por debajo del borde superior
+ * de la foto; linea base de "Elegante" 37 px por debajo del borde inferior.
+ */
+.dress__stack {
+  position: relative;
+  top: calc(-14 * var(--u)); /* centro optico igual al PSD */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-@media (min-width: 900px) {
-  .dress__grid {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-areas: "body body body body body . a a a b b b";
-    gap: 0 1.5rem;
-    align-items: center;
-  }
-  .dress__b {
-    margin-top: 6rem;
-  }
+.dress__title {
+  position: relative;
+  z-index: 1;
+  margin-bottom: calc(-76 * var(--u));
+  font-weight: 700;
+  font-size: calc(222.2 * var(--u));
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.dress__photo {
+  width: calc(693 * var(--u));
+}
+
+.dress__photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 693 / 1041;
+  object-fit: cover;
+}
+
+.dress__word {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(-126 * var(--u));
+  font-family: var(--font-script);
+  font-style: normal;
+  font-size: calc(241.9 * var(--u));
+  line-height: 1;
 }

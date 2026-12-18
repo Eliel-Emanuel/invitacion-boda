@@ -1,25 +1,30 @@
 /**
  * App
- * Arma la pagina completa. El orden de las secciones sigue el recorrido
- * del invitado: entender de que se trata -> cuando -> donde -> como ir
- * vestido -> confirmar -> regalo (opcional) -> despedida.
+ * Recorrido de la invitacion, en el orden de las mesas del PSD y luego
+ * las secciones nuevas creadas con el mismo estilo:
+ * Hero -> Seccion 2 -> Queremos que seas parte -> Fecha y hora -> Lugar ->
+ * Dress code -> Confirmar asistencia -> Regalos -> Cierre.
  */
-import Header from "./components/Header";
+import Nav from "./components/Nav";
 import Hero from "./components/Hero";
+import Story from "./components/Story";
 import Welcome from "./components/Welcome";
 import EventDate from "./components/EventDate";
 import Venue from "./components/Venue";
 import DressCode from "./components/DressCode";
 import Rsvp from "./components/Rsvp";
 import Gift from "./components/Gift";
-import Footer from "./components/Footer";
+import Closing from "./components/Closing";
+import { useReveal } from "./hooks/useReveal";
 
 export default function App() {
+  useReveal();
   return (
     <>
-      <Header />
+      <Nav />
+      <Hero />
       <main>
-        <Hero />
+        <Story />
         <Welcome />
         <EventDate />
         <Venue />
@@ -27,7 +32,7 @@ export default function App() {
         <Rsvp />
         <Gift />
       </main>
-      <Footer />
+      <Closing />
     </>
   );
 }

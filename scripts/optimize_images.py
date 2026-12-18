@@ -13,22 +13,20 @@ import sys
 from pathlib import Path
 from PIL import Image, ImageOps
 
-PORTRAIT = (480, 800, 1200)
-LANDSCAPE = (800, 1280, 1920)
+PORTRAIT = (480, 800, 1200, 1600)
+LANDSCAPE = PORTRAIT
 
 # nombre -> (archivo original sin extension, anchos a generar)
+# NOTA: "etapa", "lugar" y "cierre" se publican en blanco y negro con la
+# misma curva tonal que la foto de la mesa "Seccion 2" del PSD, y
+# "vestimenta" es DSC_0817 recortada (200, 1040, 3500, 5990) como en el PSD.
+# Este script genera las versiones en color sin ese tratamiento.
 PHOTOS = {
-    "hero-m":     ("DSC_0750", PORTRAIT),    # hero en celulares
-    "hero-d":     ("DSC_1123", LANDSCAPE),   # hero en pantallas anchas
-    "bienvenida": ("DSC_0770", PORTRAIT),
-    "paseo":      ("DSC_0697", PORTRAIT),
-    "fecha":      ("DSC_1100", LANDSCAPE),
-    "lugar":      ("DSC_1090", LANDSCAPE),
-    "vestimenta": ("DSC_0812", PORTRAIT),
-    "detalle":    ("DSC_0978", PORTRAIT),
-    "confirmar":  ("DSC_0996", PORTRAIT),
-    "regalo":     ("DSC_1114", LANDSCAPE),
-    "cierre":     ("DSC_1127", LANDSCAPE),
+    "etapa":      ("DSC_0784", PORTRAIT),
+    "lugar":      ("DSC_0760", PORTRAIT),
+    "vestimenta": ("DSC_0817", PORTRAIT),
+    "regalo":     ("DSC_0770", PORTRAIT),
+    "cierre":     ("DSC_0996", PORTRAIT),
 }
 
 def main(src_dir: str) -> None:

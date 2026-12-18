@@ -1,59 +1,65 @@
-.gift__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 2.5rem;
-}
 .gift__photo {
-  margin: 0;
-  aspect-ratio: 4 / 3;
-}
-.gift__thanks {
-  margin-top: 1rem;
-  font-style: italic;
+  width: calc(600 * var(--u));
 }
 
-.gift__box {
+.gift__photo img {
+  aspect-ratio: 4 / 5;
+}
+
+.gift__text {
+  width: calc(844 * var(--u));
+  max-width: calc(100% - 40px);
+  margin-top: calc(110 * var(--u));
+  line-height: 1.2;
+}
+
+.gift__card {
+  width: min(calc(100% - 40px), max(calc(844 * var(--u)), 300px), 520px);
+  margin-top: calc(100 * var(--u));
+  border-top: 1px solid color-mix(in srgb, var(--cream) 35%, transparent);
+}
+
+.gift__row {
   display: grid;
-  justify-items: start;
-  gap: 0.25rem;
-  margin-top: 2.25rem;
-  padding: 1.5rem;
-  border: 1px solid color-mix(in srgb, var(--sand) 55%, transparent);
-}
-.gift__label {
-  font-style: italic;
-  font-size: 1rem;
-}
-.gift__alias {
-  font-size: clamp(1.4rem, 6vw, 1.9rem);
-  line-height: 1.25;
-  overflow-wrap: anywhere; /* un alias largo no desborda en pantallas chicas */
-  user-select: all;
-}
-.gift__holder {
-  font-size: 1rem;
-}
-.gift__box .btn {
-  margin-top: 1.25rem;
-}
-.gift__feedback {
-  min-height: 1.65em;
-  margin-top: 0.5rem;
-  font-size: 1rem;
-  font-style: italic;
+  justify-items: center;
+  gap: 8px;
+  padding: 26px 0 18px;
+  border-bottom: 1px solid color-mix(in srgb, var(--cream) 35%, transparent);
 }
 
-@media (min-width: 900px) {
-  .gift__grid {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 0 1.5rem;
-    align-items: center;
-  }
-  .gift__photo {
-    grid-column: 1 / span 6;
-    aspect-ratio: 4 / 5;
-  }
-  .gift__body {
-    grid-column: 8 / span 5;
-  }
+.gift__label {
+  font-family: var(--font-script);
+  font-style: normal;
+  font-size: 44px;
+  line-height: 0.8;
+}
+
+.gift__value {
+  font-family: var(--font-serif);
+  font-style: normal;
+  font-size: 21px;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+  user-select: all;
+  -webkit-user-select: all;
+}
+
+.gift__row .btn {
+  margin-top: 6px;
+}
+
+.gift__feedback {
+  min-height: 1.2em;
+  font-size: 16px;
+}
+
+.gift__holder {
+  padding-top: 18px;
+  font-size: 18px;
+}
+
+/* "Luna de miel" es mas largo que "Elegante": 200 px, misma linea base */
+.gift__stack .dress__word {
+  font-size: calc(200 * var(--u));
+  margin-top: calc(-98 * var(--u));
 }

@@ -1,0 +1,8 @@
+.closing__figure {
+  width: calc(740 * var(--u));
+}
+
+.closing__mono {
+  width: calc(128 * var(--u));
+  margin-top: calc(180 * var(--u));
+}

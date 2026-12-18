@@ -1,72 +1,78 @@
 /**
- * Gift
- * Seccion de regalo. Texto cuidado: informa para que sirve el aporte
- * (la luna de miel), aclara que es opcional y ofrece un boton que copia
- * el alias bancario al portapapeles.
+ * Gift — seccion "Regalos" (sin mesa en el PSD).
+ * Replica la composicion de "Dress code": fondo bordo, foto color y
+ * titulos crema superpuestos a la foto. Debajo, alias y CBU con botones
+ * para copiarlos en un toque.
  */
 import { useEffect, useRef, useState } from "react";
 import { eventConfig } from "../config/eventConfig";
 import { copyToClipboard } from "../utils/clipboard";
 import Picture from "./Picture";
+import { CopyIcon, CheckIcon } from "./Icons";
+import "./DressCode.css";
 import "./Gift.css";
 
-export default function Gift() {
-  const { alias, titular } = eventConfig.regalo;
+function CopyRow({ label, value }) {
   const [state, setState] = useState("idle"); // idle | copied | failed
   const timer = useRef(null);
-
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  const handleCopy = async () => {
-    const ok = await copyToClipboard(alias);
+  const copy = async () => {
+    const ok = await copyToClipboard(value);
     setState(ok ? "copied" : "failed");
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setState("idle"), 3500);
   };
 
   return (
-    <section id="regalo" className="section on-dark gift">
-      <div className="container gift__grid">
-        <figure className="gift__photo">
+    <div className="gift__row">
+      <p className="gift__label">{label}</p>
+      <p className="gift__value">{value}</p>
+      <button type="button" className="btn" onClick={copy}>
+        {state === "copied" ? <CheckIcon /> : <CopyIcon />}
+        {state === "copied" ? "¡Copiado!" : `Copiar ${label === "Alias" ? "alias" : label}`}
+      </button>
+      <p className="gift__feedback" role="status" aria-live="polite">
+        {state === "failed" && "No pudimos copiarlo. Mantené presionado el número para copiarlo."}
+      </p>
+    </div>
+  );
+}
+
+export default function Gift() {
+  const { alias, cbu, titular, banco } = eventConfig.regalo;
+
+  return (
+    <section id="regalos" className="board board--bordo gift" aria-labelledby="gift-title">
+      <div className="dress__stack gift__stack reveal">
+        <h2 id="gift-title" className="dress__title">
+          Regalos
+        </h2>
+        <div className="dress__photo gift__photo">
           <Picture
             name="regalo"
-            alt="Los novios abrazados frente al río"
-            sizes="(min-width: 900px) 50vw, 100vw"
-            style={{ objectPosition: "62% 50%" }}
+            alt="Candela y Eliel abrazados entre columnas"
+            sizes="(min-width: 600px) 370px, 56vw"
           />
-        </figure>
-
-        <div className="gift__body">
-          <h2 className="title">Luna de miel</h2>
-          <hr className="rule" />
-          <p>
-            Estamos armando nuestra casa y también nuestra luna de miel. Si
-            querés ayudarnos a que el viaje sea posible, podés hacer un aporte
-            por transferencia. Es una opción, nunca una obligación, y cualquier
-            monto nos suma.
-          </p>
-          <p className="gift__thanks">Gracias por pensar en nosotros.</p>
-
-          <div className="gift__box">
-            <p className="gift__label">Alias</p>
-            <p className="gift__alias" id="alias-value">
-              {alias}
-            </p>
-            {titular && <p className="gift__holder">{titular}</p>}
-            <button
-              type="button"
-              className="btn btn--sand"
-              onClick={handleCopy}
-              aria-describedby="alias-value"
-            >
-              Copiar alias
-            </button>
-            <p className="gift__feedback" role="status" aria-live="polite">
-              {state === "copied" && "Alias copiado."}
-              {state === "failed" && "No pudimos copiarlo. Mantené presionado el alias para copiarlo."}
-            </p>
-          </div>
         </div>
+        <p className="dress__word">Luna de miel</p>
+      </div>
+
+      <p className="t-body gift__text reveal">
+        Tu presencia es nuestro mejor regalo. Si además querés ayudarnos con la luna de miel,
+        podés hacerlo por transferencia.
+      </p>
+
+      <div className="gift__card reveal">
+        <CopyRow label="Alias" value={alias} />
+        <CopyRow label="CBU" value={cbu} />
+        {(titular || banco) && (
+          <p className="gift__holder">
+            {titular}
+            {titular && banco && " · "}
+            {banco}
+          </p>
+        )}
       </div>
     </section>
   );

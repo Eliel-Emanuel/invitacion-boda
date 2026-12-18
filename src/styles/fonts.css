@@ -1,4 +1,4 @@
-/* Tipografias propias. Italianno: titulos. Athelas: cuerpo de texto. */
+/* Tipografias del PSD. Italianno: titulos caligraficos. Athelas: textos. */
 @font-face {
   font-family: "Italianno";
   src: url("../assets/fonts/italianno-regular.woff2") format("woff2");
@@ -25,5 +25,12 @@
   src: url("../assets/fonts/athelas-bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Athelas";
+  src: url("../assets/fonts/athelas-bolditalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
   font-display: swap;
 }

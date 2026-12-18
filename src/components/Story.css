@@ -1,0 +1,9 @@
+.story__figure {
+  width: calc(866 * var(--u));
+}
+
+/* PSD: Athelas Italic 42 px, alineado al borde derecho de la foto */
+.story__caption {
+  margin-top: calc(34 * var(--u));
+  text-align: right;
+}

@@ -21,7 +21,7 @@ import {
   validateRestricciones,
   validateAcompanantes,
 } from "../utils/validators";
-import Picture from "./Picture";
+import { SendIcon } from "./Icons";
 import "./Rsvp.css";
 
 const INITIAL = {
@@ -138,184 +138,165 @@ export default function Rsvp() {
       </p>
     ) : null;
 
+
   return (
-    <section id="confirmar" className="section rsvp">
-      <div className="container rsvp__grid">
-        <figure className="rsvp__photo">
-          <Picture
-            name="confirmar"
-            alt="Los novios abrazados frente al edificio"
-            sizes="(min-width: 900px) 38vw, 100vw"
-            style={{ objectPosition: "50% 30%" }}
-          />
-        </figure>
+    <section id="confirmar" className="board rsvp" aria-labelledby="rsvp-title">
+      <h2 id="rsvp-title" className="t-script-xl rsvp__title reveal">
+        Confirmá tu
+        <br />
+        asistencia
+      </h2>
 
-        <div className="rsvp__body">
-          <h2 className="title">Confirmar asistencia</h2>
-          <hr className="rule" />
+      <div className="rsvp__body">
+        {status === "done" ? (
+          <div className="rsvp__done" role="status">
+            <p className="t-display rsvp__done-title">
+              {sent.asistencia === "Sí" ? `¡Gracias, ${sent.nombre}!` : `Gracias, ${sent.nombre}`}
+            </p>
+            <p className="t-body">
+              {sent.asistencia === "Sí"
+                ? "Recibimos tu confirmación. Nos vemos el 20 de febrero."
+                : "Recibimos tu respuesta. Lamentamos que no puedas acompañarnos."}
+            </p>
+            <button type="button" className="btn btn--outline" onClick={reset}>
+              Enviar otra respuesta
+            </button>
+          </div>
+        ) : (
+          <>
+            <p className="t-body rsvp__intro reveal">
+              Respondé desde acá en menos de un minuto. Con una respuesta por familia alcanza.
+              {confirmacion.fechaLimite &&
+                ` Te pedimos hacerlo antes del ${confirmacion.fechaLimite}.`}
+            </p>
 
-          {status === "done" ? (
-            <div className="rsvp__done" role="status">
-              <p className="rsvp__done-title">
-                {sent.asistencia === "Sí"
-                  ? `Gracias, ${sent.nombre}.`
-                  : `Gracias por avisarnos, ${sent.nombre}.`}
-              </p>
-              <p>
-                {sent.asistencia === "Sí"
-                  ? "Recibimos tu confirmación. Nos vemos el 20 de febrero."
-                  : "Recibimos tu respuesta. Lamentamos que no puedas acompañarnos."}
-              </p>
-              <button type="button" className="btn btn--ghost" onClick={reset}>
-                Enviar otra respuesta
-              </button>
-            </div>
-          ) : (
-            <>
-              <p className="rsvp__intro">
-                Respondé desde acá en menos de un minuto. Con una respuesta por
-                familia alcanza.
-                {confirmacion.fechaLimite &&
-                  ` Te pedimos hacerlo antes del ${confirmacion.fechaLimite}.`}
-              </p>
+            <form ref={formRef} className="form reveal" onSubmit={handleSubmit} noValidate>
+              {/* Campo trampa: invisible para personas, los bots lo completan */}
+              <div className="form__trap" aria-hidden="true">
+                <label>
+                  No completar
+                  <input
+                    type="text"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={values.website}
+                    onChange={handleChange}
+                  />
+                </label>
+              </div>
 
-              <form ref={formRef} className="form" onSubmit={handleSubmit} noValidate>
-                {/* Campo trampa: invisible para personas, los bots lo completan */}
-                <div className="form__trap" aria-hidden="true">
-                  <label>
-                    No completar
+              <fieldset className="field choice">
+                <legend>¿Vas a asistir?</legend>
+                <div className="choice__options">
+                  <label className="choice__option">
                     <input
-                      type="text"
-                      name="website"
-                      tabIndex={-1}
-                      autoComplete="off"
-                      value={values.website}
+                      type="radio"
+                      name="asistencia"
+                      value="si"
+                      checked={values.asistencia === "si"}
+                      onChange={handleChange}
+                      aria-describedby={errors.asistencia ? "asistencia-error" : undefined}
+                    />
+                    <span>Sí, asistiré</span>
+                  </label>
+                  <label className="choice__option">
+                    <input
+                      type="radio"
+                      name="asistencia"
+                      value="no"
+                      checked={values.asistencia === "no"}
                       onChange={handleChange}
                     />
+                    <span>No podré asistir</span>
                   </label>
                 </div>
+                <ErrorMsg name="asistencia" />
+              </fieldset>
 
-                <fieldset className="field choice">
-                  <legend>¿Vas a asistir?</legend>
-                  <div className="choice__options">
-                    <label className="choice__option">
-                      <input
-                        type="radio"
-                        name="asistencia"
-                        value="si"
-                        checked={values.asistencia === "si"}
-                        onChange={handleChange}
-                        aria-describedby={errors.asistencia ? "asistencia-error" : undefined}
-                      />
-                      <span>Sí, asistiré</span>
-                    </label>
-                    <label className="choice__option">
-                      <input
-                        type="radio"
-                        name="asistencia"
-                        value="no"
-                        checked={values.asistencia === "no"}
-                        onChange={handleChange}
-                      />
-                      <span>No podré asistir</span>
-                    </label>
-                  </div>
-                  <ErrorMsg name="asistencia" />
-                </fieldset>
+              <div className="field">
+                <label htmlFor="nombre">Nombre</label>
+                <input
+                  id="nombre"
+                  type="text"
+                  autoComplete="given-name"
+                  maxLength={60}
+                  {...fieldProps("nombre")}
+                />
+                <ErrorMsg name="nombre" />
+              </div>
+              <div className="field">
+                <label htmlFor="apellido">Apellido</label>
+                <input
+                  id="apellido"
+                  type="text"
+                  autoComplete="family-name"
+                  maxLength={60}
+                  {...fieldProps("apellido")}
+                />
+                <ErrorMsg name="apellido" />
+              </div>
 
-                <div className="form__row">
+              {attending && (
+                <>
                   <div className="field">
-                    <label htmlFor="nombre">Nombre</label>
-                    <input
-                      id="nombre"
-                      type="text"
-                      autoComplete="given-name"
-                      maxLength={60}
-                      {...fieldProps("nombre")}
-                    />
-                    <ErrorMsg name="nombre" />
+                    <label htmlFor="personas">¿Cuántas personas son, contándote?</label>
+                    <select
+                      id="personas"
+                      name="personas"
+                      value={values.personas}
+                      onChange={handleChange}
+                    >
+                      {Array.from({ length: confirmacion.maxPersonas }, (_, i) => (
+                        <option key={i + 1} value={i + 1}>
+                          {i + 1} {i === 0 ? "persona" : "personas"}
+                        </option>
+                      ))}
+                    </select>
                   </div>
-                  <div className="field">
-                    <label htmlFor="apellido">Apellido</label>
-                    <input
-                      id="apellido"
-                      type="text"
-                      autoComplete="family-name"
-                      maxLength={60}
-                      {...fieldProps("apellido")}
-                    />
-                    <ErrorMsg name="apellido" />
-                  </div>
-                </div>
 
-                {attending && (
-                  <>
+                  {Number(values.personas) > 1 && (
                     <div className="field">
-                      <label htmlFor="personas">
-                        Cantidad de personas, incluyéndote
-                      </label>
-                      <select
-                        id="personas"
-                        name="personas"
-                        value={values.personas}
-                        onChange={handleChange}
-                      >
-                        {Array.from({ length: confirmacion.maxPersonas }, (_, i) => (
-                          <option key={i + 1} value={i + 1}>
-                            {i + 1}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    {Number(values.personas) > 1 && (
-                      <div className="field">
-                        <label htmlFor="acompanantes">Nombre y apellido de quienes te acompañan</label>
-                        <textarea
-                          id="acompanantes"
-                          rows={3}
-                          maxLength={400}
-                          {...fieldProps("acompanantes")}
-                        />
-                        <ErrorMsg name="acompanantes" />
-                      </div>
-                    )}
-
-                    <div className="field">
-                      <label htmlFor="restricciones">
-                        Restricciones alimenticias <span className="field__opt">(opcional)</span>
-                      </label>
+                      <label htmlFor="acompanantes">Nombre y apellido de quienes te acompañan</label>
                       <textarea
-                        id="restricciones"
+                        id="acompanantes"
                         rows={3}
-                        maxLength={300}
-                        {...fieldProps("restricciones")}
+                        maxLength={400}
+                        {...fieldProps("acompanantes")}
                       />
-                      <p className="field__hint">
-                        Indicá a quién corresponde cada una si respondés por más de una persona.
-                      </p>
-                      <ErrorMsg name="restricciones" />
+                      <ErrorMsg name="acompanantes" />
                     </div>
-                  </>
-                )}
+                  )}
 
-                {status === "error" && (
-                  <p className="form__error" role="alert">
-                    No pudimos enviar tu respuesta. Revisá tu conexión e intentá de nuevo.
-                  </p>
-                )}
+                  <div className="field">
+                    <label htmlFor="restricciones">
+                      Restricciones alimenticias <span className="field__opt">(opcional)</span>
+                    </label>
+                    <textarea
+                      id="restricciones"
+                      rows={2}
+                      maxLength={300}
+                      placeholder="Ej.: vegetariano, celíaco"
+                      {...fieldProps("restricciones")}
+                    />
+                    <ErrorMsg name="restricciones" />
+                  </div>
+                </>
+              )}
 
-                <button
-                  type="submit"
-                  className="btn btn--forest form__submit"
-                  disabled={status === "sending"}
-                >
-                  {status === "sending" ? "Enviando…" : "Enviar confirmación"}
-                </button>
-              </form>
-            </>
-          )}
-        </div>
+              {status === "error" && (
+                <p className="form__error" role="alert">
+                  No pudimos enviar tu respuesta. Revisá tu conexión e intentá de nuevo.
+                </p>
+              )}
+
+              <button type="submit" className="btn form__submit" disabled={status === "sending"}>
+                {status === "sending" ? "Enviando…" : "Enviar confirmación"}
+                {status !== "sending" && <SendIcon />}
+              </button>
+            </form>
+          </>
+        )}
       </div>
     </section>
   );

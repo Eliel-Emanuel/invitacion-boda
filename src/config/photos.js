@@ -3,18 +3,16 @@
  * Cataloga las imagenes WebP de src/assets/images y arma los atributos
  * srcset/sizes para que cada dispositivo descargue el tamano justo.
  *
- * Convencion de nombres: <nombre>-<ancho>.webp  (ej: hero-m-800.webp)
+ * Convencion de nombres: <nombre>-<ancho>.webp  (ej: etapa-800.webp)
+ * Todas las fotos son verticales 2:3, igual que en el PSD.
  * Las versiones se generan con scripts/optimize_images.py.
  */
-
-// Vite resuelve cada archivo a su URL final (con hash para cache).
 const files = import.meta.glob("../assets/images/*.webp", {
   eager: true,
   query: "?url",
   import: "default",
 });
 
-// { "hero-m": [{ width: 480, url }, ...] } ordenado por ancho
 const catalog = {};
 Object.entries(files).forEach(([path, url]) => {
   const match = path.match(/\/([a-z-]+)-(\d+)\.webp$/);
@@ -23,16 +21,6 @@ Object.entries(files).forEach(([path, url]) => {
   (catalog[name] ||= []).push({ width: Number(width), url });
 });
 Object.values(catalog).forEach((list) => list.sort((a, b) => a.width - b.width));
-
-// Fotos verticales; el resto son horizontales.
-const PORTRAIT = new Set([
-  "hero-m",
-  "bienvenida",
-  "paseo",
-  "vestimenta",
-  "detalle",
-  "confirmar",
-]);
 
 /** Cadena srcset: "url 480w, url 800w, ..." */
 export function srcSetOf(name) {
@@ -46,6 +34,6 @@ export function fallbackSrc(name) {
 }
 
 /** Dimensiones intrinsecas (evitan saltos de diseno al cargar). */
-export function dimensionsOf(name) {
-  return PORTRAIT.has(name) ? { width: 800, height: 1200 } : { width: 1280, height: 853 };
+export function dimensionsOf() {
+  return { width: 800, height: 1200 };
 }
