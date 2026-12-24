@@ -3,7 +3,8 @@
  * Formulario de confirmacion de asistencia.
  *
  * Campos: asistencia (si/no), nombre, apellido y, si asiste: cantidad
- * de personas, nombres de quienes acompanan y restricciones alimenticias.
+ * de personas, nombres de quienes acompanan y si hay restricciones
+ * alimenticias (al responder "Si" se pide el detalle por escrito).
  * Como una sola persona por familia recibe el enlace, el formulario
  * permite responder por todo el grupo.
  *
@@ -30,9 +31,14 @@ const INITIAL = {
   apellido: "",
   personas: "1",
   acompanantes: "",
+  tieneRestricciones: "",
   restricciones: "",
   website: "", // campo trampa
 };
+
+// Identifica una confirmacion: se repite en los reintentos para que la planilla
+// no la guarde dos veces si se corto la conexion despues de guardar.
+const newId = () => `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
 // Validacion de un solo campo (se usa al salir del campo)
 function validateField(name, values) {
@@ -42,7 +48,7 @@ function validateField(name, values) {
     case "apellido":
       return validateNombre(values.apellido, "apellido");
     case "restricciones":
-      return validateRestricciones(values.restricciones);
+      return validateRestricciones(values.restricciones, values.tieneRestricciones);
     case "acompanantes":
       return values.asistencia === "si"
         ? validateAcompanantes(values.acompanantes, Number(values.personas))
@@ -55,12 +61,14 @@ function validateField(name, values) {
 export default function Rsvp() {
   const { confirmacion } = eventConfig;
   const formRef = useRef(null);
+  const lastTry = useRef({ id: "", data: "" });
   const [values, setValues] = useState(INITIAL);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle"); // idle | sending | done | error
   const [sent, setSent] = useState(null); // datos enviados, para el mensaje final
 
   const attending = values.asistencia === "si";
+  const hasRestrictions = attending && values.tieneRestricciones === "si";
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -78,7 +86,14 @@ export default function Rsvp() {
   };
 
   const focusFirstError = (errs) => {
-    const order = ["asistencia", "nombre", "apellido", "acompanantes", "restricciones"];
+    const order = [
+      "asistencia",
+      "nombre",
+      "apellido",
+      "acompanantes",
+      "tieneRestricciones",
+      "restricciones",
+    ];
     const first = order.find((k) => errs[k]);
     if (!first) return;
     const el = formRef.current.elements[first];
@@ -103,11 +118,15 @@ export default function Rsvp() {
       apellido: values.apellido.trim(),
       personas: attending ? Number(values.personas) : 0,
       acompanantes: attending ? values.acompanantes.trim() : "",
-      restricciones: attending ? values.restricciones.trim() : "",
+      tieneRestricciones: attending ? (hasRestrictions ? "Sí" : "No") : "",
+      restricciones: hasRestrictions ? values.restricciones.trim() : "",
       website: values.website,
     };
+    // Mismos datos = reintento (mismo id); si algo cambio, es otra confirmacion.
+    const data = JSON.stringify(payload);
+    if (lastTry.current.data !== data) lastTry.current = { id: newId(), data };
     try {
-      await sendRsvp(payload);
+      await sendRsvp({ ...payload, id: lastTry.current.id });
       setSent(payload);
       setStatus("done");
     } catch {
@@ -119,6 +138,7 @@ export default function Rsvp() {
     setValues(INITIAL);
     setErrors({});
     setSent(null);
+    lastTry.current = { id: "", data: "" };
     setStatus("idle");
   };
 
@@ -268,19 +288,49 @@ export default function Rsvp() {
                     </div>
                   )}
 
-                  <div className="field">
-                    <label htmlFor="restricciones">
-                      Restricciones alimenticias <span className="field__opt">(opcional)</span>
-                    </label>
-                    <textarea
-                      id="restricciones"
-                      rows={2}
-                      maxLength={300}
-                      placeholder="Ej.: vegetariano, celíaco"
-                      {...fieldProps("restricciones")}
-                    />
-                    <ErrorMsg name="restricciones" />
-                  </div>
+                  <fieldset className="field choice">
+                    <legend>¿Hay alguna restricción alimenticia?</legend>
+                    <div className="choice__options">
+                      <label className="choice__option">
+                        <input
+                          type="radio"
+                          name="tieneRestricciones"
+                          value="si"
+                          checked={values.tieneRestricciones === "si"}
+                          onChange={handleChange}
+                          aria-describedby={
+                            errors.tieneRestricciones ? "tieneRestricciones-error" : undefined
+                          }
+                        />
+                        <span>Sí</span>
+                      </label>
+                      <label className="choice__option">
+                        <input
+                          type="radio"
+                          name="tieneRestricciones"
+                          value="no"
+                          checked={values.tieneRestricciones === "no"}
+                          onChange={handleChange}
+                        />
+                        <span>No</span>
+                      </label>
+                    </div>
+                    <ErrorMsg name="tieneRestricciones" />
+                  </fieldset>
+
+                  {hasRestrictions && (
+                    <div className="field">
+                      <label htmlFor="restricciones">Contanos cuáles y de quién</label>
+                      <textarea
+                        id="restricciones"
+                        rows={2}
+                        maxLength={300}
+                        placeholder="Ej.: vegetariano, celíaco"
+                        {...fieldProps("restricciones")}
+                      />
+                      <ErrorMsg name="restricciones" />
+                    </div>
+                  )}
                 </>
               )}
 

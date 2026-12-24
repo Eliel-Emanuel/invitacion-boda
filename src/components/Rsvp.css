@@ -42,10 +42,6 @@
   font-size: 19px;
 }
 
-.field__opt {
-  opacity: 0.75;
-}
-
 .field input,
 .field select,
 .field textarea {

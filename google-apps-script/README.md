@@ -5,7 +5,8 @@ confirmaciones y las guarda en una planilla de Google Sheets que tu pareja
 puede abrir desde su celular.
 
 ## Archivos
-- `Code.gs`: funcion `doPost`. Valida, ignora bots (campo trampa), crea la hoja
+- `Code.gs`: funcion `doPost`. Valida los datos, ignora bots (campo trampa) y
+  reintentos repetidos, crea la hoja
   "Confirmaciones" con sus encabezados y agrega una fila por respuesta.
 
 ## Instalacion (una sola vez, unos 5 minutos)
@@ -29,4 +30,7 @@ implementaciones > Editar > Version nueva. La URL no cambia.
 
 ## Columnas de la planilla
 Fecha de envio, Asistencia, Apellido, Nombre, Personas, Acompanantes,
-Restricciones alimenticias.
+¿Restricciones alimenticias? (Si/No), Detalle de restricciones.
+
+Los encabezados se escriben solo cuando la hoja "Confirmaciones" esta vacia. Si
+la planilla ya se habia usado con una version anterior, corregirlos a mano.

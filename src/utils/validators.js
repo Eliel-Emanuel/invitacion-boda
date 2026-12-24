@@ -17,7 +17,10 @@ export function validateNombre(value, etiqueta = "nombre") {
   return "";
 }
 
-export function validateRestricciones(value) {
+/** El detalle solo es obligatorio si se indico que hay restricciones. */
+export function validateRestricciones(value, tieneRestricciones) {
+  if (tieneRestricciones !== "si") return "";
+  if (!value.trim()) return "Contanos cuáles son las restricciones.";
   if (value.length > 300) return "Máximo 300 caracteres.";
   return "";
 }
@@ -34,7 +37,12 @@ export function validateForm(values) {
     asistencia: values.asistencia ? "" : "Elegí una opción.",
     nombre: validateNombre(values.nombre, "nombre"),
     apellido: validateNombre(values.apellido, "apellido"),
-    restricciones: validateRestricciones(values.restricciones),
+    tieneRestricciones:
+      values.asistencia === "si" && !values.tieneRestricciones ? "Elegí una opción." : "",
+    restricciones:
+      values.asistencia === "si"
+        ? validateRestricciones(values.restricciones, values.tieneRestricciones)
+        : "",
     acompanantes:
       values.asistencia === "si"
         ? validateAcompanantes(values.acompanantes, Number(values.personas))

@@ -7,10 +7,11 @@
  * La URL se configura en el archivo .env  ->  VITE_SHEETS_URL
  */
 const SHEETS_URL = import.meta.env.VITE_SHEETS_URL;
+const TIMEOUT_MS = 30_000; // Apps Script puede tardar varios segundos en arrancar
 
 /**
  * @param {object} data Datos ya validados del formulario.
- * @throws Error si el envio falla.
+ * @throws Error si el envio falla o la planilla no confirma que guardo.
  */
 export async function sendRsvp(data) {
   // Sin URL configurada: en desarrollo se simula el envio para poder probar el diseno.
@@ -23,13 +24,22 @@ export async function sendRsvp(data) {
     throw new Error("El envío no está configurado.");
   }
 
-  // Apps Script no devuelve cabeceras CORS, por eso se usa "no-cors" y
-  // text/plain (evita la solicitud previa de verificacion). La respuesta
-  // es opaca: si la solicitud no falla en la red, se da por enviada.
-  await fetch(SHEETS_URL, {
-    method: "POST",
-    mode: "no-cors",
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify({ ...data, enviadoEn: new Date().toISOString() }),
-  });
+  // text/plain evita la solicitud previa de verificacion (preflight), que
+  // Apps Script no soporta. La respuesta si se puede leer: solo se da por
+  // enviada si la planilla confirma que guardo la fila.
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  try {
+    const response = await fetch(SHEETS_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(data),
+      signal: controller.signal,
+    });
+    // Si el script falla, Google responde una pagina HTML: json() lanza error.
+    const result = await response.json();
+    if (result.ok !== true) throw new Error(result.error || "La planilla rechazó los datos.");
+  } finally {
+    clearTimeout(timer);
+  }
 }
