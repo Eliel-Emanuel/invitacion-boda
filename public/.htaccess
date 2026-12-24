@@ -1,0 +1,2 @@
+# Sin esto Hostinger entrega el .ics como texto y el iPhone no abre Calendario.
+AddType text/calendar .ics
