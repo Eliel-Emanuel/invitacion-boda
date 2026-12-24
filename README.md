@@ -29,37 +29,34 @@ El diseño reproduce las mesas de trabajo del archivo `modelo invitacion.psd`
 | Hero | Mesa "Hero" | Logo Candela & Eliel y flecha para deslizar |
 | El inicio de una nueva etapa | Mesa "Sección 2" | Foto B/N con epígrafe |
 | Queremos que seas parte | Mesa homónima | Bienvenida y monograma |
-| Fecha y hora | Mesa homónima | Cuenta regresiva + **Agendar en mi calendario** |
+| Fecha y hora | Mesa homónima | Cuenta regresiva con segundos sobre foto B/N + **Agendar en mi calendario** |
 | Lugar | Nueva | Dirección + **Cómo llegar** (abre la app de mapas) |
+| Itinerario | Nueva | Horarios del evento (`eventConfig.js` → `itinerario`) |
 | Dress code | Mesa "Lugar" del PSD (contiene el dress code) | Elegante |
 | Confirmar asistencia | Nueva | Formulario que guarda en Google Sheets |
-| Regalos | Nueva | Alias y CBU con botón **Copiar** |
+| Regalos | Nueva | Alias con botón **Copiar** y datos de la cuenta |
 | Cierre | Nueva | Foto B/N, "Nos vemos el 20 de febrero" y monograma |
 
 ### Funciones (todo a un toque)
 - **Menú** fijo arriba a la derecha con acceso directo a cada sección.
-- **Calendario:** en iPhone/Mac abre la app Calendario (`public/boda-candela-eliel.ics`);
-  en Android y computadoras abre Google Calendar con el evento cargado.
+- **Calendario:** un único botón con el archivo `public/boda-candela-eliel.ics`,
+  que se abre con la app de calendario predeterminada. En iPhone/Mac se abre
+  directamente; en Android y computadoras se descarga y hay que tocarlo.
 - **Mapas:** iPhone → Apple Maps; Android → la app de mapas del usuario
   (enlace `geo:`); computadora → Google Maps.
-- **Copiar** alias y CBU al portapapeles.
+- **Copiar** el alias al portapapeles.
 - Accesibilidad: textos de 16–19 px como mínimo, botones de 54 px de alto,
   foco visible, lectores de pantalla y movimiento reducido respetados.
 
 ## ⚠️ Falta completar antes de publicar
 
-1. **Datos bancarios** en `src/config/eventConfig.js` → `regalo`:
-   - `alias` (hoy dice `COMPLETAR.ALIAS`)
-   - `cbu` (hoy son 22 ceros)
-   - `titular` y, si se quiere, `banco`
-2. **Planilla de confirmaciones:** seguir `google-apps-script/README.md`, crear
-   el archivo `.env` (ver `.env.example`) con `VITE_SHEETS_URL=...` y volver a
-   compilar. Sin esto, el formulario no envía las respuestas en producción.
-3. **Opcional:** `confirmacion.fechaLimite` (fecha límite para confirmar) y
-   `duracionHoras` del evento.
-4. **Si cambia la fecha, la hora o el lugar:** actualizar `eventConfig.js`
-   **y también** `public/boda-candela-eliel.ics` (el archivo que usan los iPhone).
-5. **Publicar** el sitio y generar el QR con la dirección final (ver abajo).
+1. **Planilla de confirmaciones:** ya está conectada. La URL vive en `.env`, que
+   no se sube a GitHub: para compilar en otra computadora hay que volver a crearlo
+   (ver `.env.example` y `google-apps-script/README.md`).
+2. **Opcional:** `confirmacion.fechaLimite` (fecha límite para confirmar).
+3. **Si cambia la fecha, el horario de inicio o cierre, o el lugar:** actualizar `eventConfig.js`
+   **y también** `public/boda-candela-eliel.ics` (el archivo del calendario).
+4. **Publicar** el sitio y generar el QR con la dirección final (ver abajo).
 
 ## Comandos
 ```bash
