@@ -1,7 +1,8 @@
 /*
- * Posiciones calculadas con las metricas de las fuentes para coincidir
- * con el PSD: linea base de "Dress code" 36 px por debajo del borde superior
- * de la foto; linea base de "Elegante" 37 px por debajo del borde inferior.
+ * Posiciones calculadas con las metricas de las fuentes a partir del PSD.
+ * Los titulos se separan un poco mas de la foto que en el PSD (24 px arriba,
+ * 46 px abajo): asi las letras apoyan en el bordo y solo las partes altas
+ * pisan la foto, y se leen aunque la foto sea clara.
  */
 .dress__stack {
   position: relative;
@@ -14,7 +15,7 @@
 .dress__title {
   position: relative;
   z-index: 1;
-  margin-bottom: calc(-76 * var(--u));
+  margin-bottom: calc(-52 * var(--u));
   font-weight: 700;
   font-size: calc(222.2 * var(--u));
   line-height: 1;
@@ -35,7 +36,7 @@
 .dress__word {
   position: relative;
   z-index: 1;
-  margin-top: calc(-126 * var(--u));
+  margin-top: calc(-80 * var(--u));
   font-family: var(--font-script);
   font-style: normal;
   font-size: calc(241.9 * var(--u));

@@ -11,6 +11,7 @@ import "./Nav.css";
 export const LINKS = [
   { href: "#fecha", label: "Fecha y hora" },
   { href: "#lugar", label: "Lugar" },
+  { href: "#itinerario", label: "Itinerario" },
   { href: "#dress-code", label: "Dress code" },
   { href: "#confirmar", label: "Confirmar asistencia" },
   { href: "#regalos", label: "Regalos" },
@@ -36,9 +37,9 @@ export default function Nav() {
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
-  // El boton cambia a crema cuando pasa sobre una seccion bordo.
+  // El boton cambia a crema cuando pasa sobre una seccion oscura.
   useEffect(() => {
-    const dark = document.querySelectorAll(".board--bordo");
+    const dark = document.querySelectorAll(".board--bordo, .board--foto");
     const visible = new Set();
     const io = new IntersectionObserver(
       (entries) => {

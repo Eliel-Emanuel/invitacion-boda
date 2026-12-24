@@ -1,0 +1,41 @@
+/* Seccion corta: el alto lo define el contenido, no la mesa completa */
+.itinerary {
+  min-height: 0;
+  padding: calc(120 * var(--u)) 0;
+}
+
+.itinerary__layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(90 * var(--u));
+}
+
+/* Se lee de abajo hacia arriba, como en la referencia */
+.itinerary__title {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+}
+
+.itinerary__list {
+  display: grid;
+  gap: calc(110 * var(--u));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.itinerary__item {
+  display: flex;
+  align-items: baseline;
+  gap: calc(32 * var(--u));
+  white-space: nowrap;
+}
+
+.itinerary__time {
+  min-width: 2.2em; /* alinea los momentos en una columna */
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}

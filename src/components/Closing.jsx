@@ -17,7 +17,7 @@ export default function Closing() {
         <div className="frame">
           <Picture
             name="cierre"
-            alt="Candela y Eliel abrazados frente a un edificio histórico"
+            alt="Candela y Eliel abrazados, mirando a cámara"
             sizes="(min-width: 600px) 460px, 70vw"
           />
         </div>

@@ -53,13 +53,21 @@
   font-size: 16px;
 }
 
-.gift__holder {
-  padding-top: 18px;
-  font-size: 18px;
+/* Datos de la cuenta: mismos estilos de etiqueta y valor que el alias */
+.gift__account {
+  display: grid;
+  gap: 26px;
+  margin: 0;
+  padding: 26px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--cream) 35%, transparent);
+}
+
+.gift__account .gift__value {
+  margin: 8px 0 0;
 }
 
 /* "Luna de miel" es mas largo que "Elegante": 200 px, misma linea base */
 .gift__stack .dress__word {
   font-size: calc(200 * var(--u));
-  margin-top: calc(-98 * var(--u));
+  margin-top: calc(-52 * var(--u));
 }

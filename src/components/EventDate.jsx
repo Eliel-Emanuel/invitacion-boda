@@ -1,30 +1,44 @@
 /**
  * EventDate — mesa "Fecha y hora" del PSD.
- * Fecha, hora y cuenta regresiva (XX dias / XX horas / XX minutos).
- * Agrega el boton para guardar el evento en el calendario del invitado:
- * en iPhone abre la app Calendario; en Android, Google Calendar.
+ * Fecha, hora y cuenta regresiva (XX dias / XX horas / XX minutos /
+ * XX segundos) sobre una foto B/N oscurecida de la galeria.
+ * Agrega un boton para guardar el evento en la app de calendario
+ * predeterminada del invitado (ver utils/calendar.js).
  */
 import { eventConfig } from "../config/eventConfig";
 import { useCountdown } from "../hooks/useCountdown";
-import { primaryCalendarUrl, googleCalendarUrl, icsUrl } from "../utils/calendar";
-import { isApple } from "../utils/device";
+import { srcSetOf, fallbackSrc } from "../config/photos";
+import { calendarLinkProps } from "../utils/calendar";
 import { CalendarIcon } from "./Icons";
 import "./EventDate.css";
 
 const pad = (n) => String(n).padStart(2, "0");
 
 export default function EventDate() {
-  const { days, hours, minutes, finished } = useCountdown(eventConfig.fechaISO);
-  const apple = isApple();
+  const { days, hours, minutes, seconds, finished } = useCountdown(eventConfig.fechaISO);
 
   const units = [
     { value: pad(days), label: days === 1 ? "día" : "días" },
     { value: pad(hours), label: hours === 1 ? "hora" : "horas" },
     { value: pad(minutes), label: minutes === 1 ? "minuto" : "minutos" },
+    { value: pad(seconds), label: seconds === 1 ? "segundo" : "segundos" },
   ];
 
   return (
-    <section id="fecha" className="board date" aria-labelledby="date-title">
+    <section id="fecha" className="board board--foto date" aria-labelledby="date-title">
+      {/* Fondo decorativo: recorte vertical en celulares, horizontal en pantallas anchas */}
+      <picture className="date__bg" aria-hidden="true">
+        <source media="(min-aspect-ratio: 4/5)" srcSet={srcSetOf("contador-ancho")} sizes="100vw" />
+        <img
+          src={fallbackSrc("contador")}
+          srcSet={srcSetOf("contador")}
+          sizes="100vw"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+
       <p className="t-script date__kicker reveal">Reservá este día</p>
       <h2 id="date-title" className="t-display date__day reveal">
         <span className="sr-only">Sábado </span>20 de febrero
@@ -52,23 +66,9 @@ export default function EventDate() {
       )}
 
       <div className="date__actions reveal">
-        <a
-          className="btn"
-          href={primaryCalendarUrl()}
-          target={apple ? undefined : "_blank"}
-          rel="noopener noreferrer"
-        >
+        <a className="btn" {...calendarLinkProps()}>
           <CalendarIcon />
           Agendar en mi calendario
-        </a>
-        <a
-          className="link"
-          href={apple ? googleCalendarUrl() : icsUrl}
-          target={apple ? "_blank" : undefined}
-          rel="noopener noreferrer"
-          download={apple ? undefined : "boda-candela-eliel.ics"}
-        >
-          {apple ? "Prefiero Google Calendar" : "Otro calendario (Outlook, Apple)"}
         </a>
       </div>
     </section>

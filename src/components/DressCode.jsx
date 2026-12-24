@@ -17,7 +17,7 @@ export default function DressCode() {
         <div className="dress__photo">
           <Picture
             name="vestimenta"
-            alt="Candela y Eliel caminando de la mano por una terraza"
+            alt="Candela y Eliel tomados de la mano en una galería de columnas"
             sizes="(min-width: 600px) 430px, 64vw"
           />
         </div>

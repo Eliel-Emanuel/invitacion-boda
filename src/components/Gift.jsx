@@ -1,8 +1,8 @@
 /**
  * Gift — seccion "Regalos" (sin mesa en el PSD).
  * Replica la composicion de "Dress code": fondo bordo, foto color y
- * titulos crema superpuestos a la foto. Debajo, alias y CBU con botones
- * para copiarlos en un toque.
+ * titulos crema superpuestos a la foto. Debajo, el alias con su boton para
+ * copiarlo en un toque y los datos de la cuenta.
  */
 import { useEffect, useRef, useState } from "react";
 import { eventConfig } from "../config/eventConfig";
@@ -30,17 +30,17 @@ function CopyRow({ label, value }) {
       <p className="gift__value">{value}</p>
       <button type="button" className="btn" onClick={copy}>
         {state === "copied" ? <CheckIcon /> : <CopyIcon />}
-        {state === "copied" ? "¡Copiado!" : `Copiar ${label === "Alias" ? "alias" : label}`}
+        {state === "copied" ? "¡Copiado!" : `Copiar ${label.toLowerCase()}`}
       </button>
       <p className="gift__feedback" role="status" aria-live="polite">
-        {state === "failed" && "No pudimos copiarlo. Mantené presionado el número para copiarlo."}
+        {state === "failed" && "No pudimos copiarlo. Mantené presionado el alias para copiarlo."}
       </p>
     </div>
   );
 }
 
 export default function Gift() {
-  const { alias, cbu, titular, banco } = eventConfig.regalo;
+  const { alias, datosCuenta } = eventConfig.regalo;
 
   return (
     <section id="regalos" className="board board--bordo gift" aria-labelledby="gift-title">
@@ -51,7 +51,7 @@ export default function Gift() {
         <div className="dress__photo gift__photo">
           <Picture
             name="regalo"
-            alt="Candela y Eliel abrazados entre columnas"
+            alt="Candela y Eliel abrazados junto al río, entre palmeras"
             sizes="(min-width: 600px) 370px, 56vw"
           />
         </div>
@@ -65,13 +65,15 @@ export default function Gift() {
 
       <div className="gift__card reveal">
         <CopyRow label="Alias" value={alias} />
-        <CopyRow label="CBU" value={cbu} />
-        {(titular || banco) && (
-          <p className="gift__holder">
-            {titular}
-            {titular && banco && " · "}
-            {banco}
-          </p>
+        {datosCuenta.length > 0 && (
+          <dl className="gift__account">
+            {datosCuenta.map(({ etiqueta, valor }) => (
+              <div key={etiqueta}>
+                <dt className="gift__label">{etiqueta}</dt>
+                <dd className="gift__value">{valor}</dd>
+              </div>
+            ))}
+          </dl>
         )}
       </div>
     </section>

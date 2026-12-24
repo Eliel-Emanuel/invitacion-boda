@@ -1,42 +1,28 @@
 /**
  * calendar.js
- * Agregar la boda al calendario del invitado con un solo toque.
- *  - iPhone / Mac: archivo .ics (public/boda-candela-eliel.ics). Safari lo
- *    abre directamente en la app Calendario con "Agregar".
- *  - Android y computadoras: Google Calendar con el evento ya cargado.
+ * Agregar la boda al calendario del invitado con un solo boton.
  *
- * IMPORTANTE: si cambia la fecha, la hora o el lugar, actualizar tambien
+ * Se usa un archivo .ics (public/boda-candela-eliel.ics) porque es el unico
+ * formato que cada sistema abre con la app de calendario predeterminada del
+ * usuario. Un enlace a Google Calendar obligaria a usar esa app.
+ *  - iPhone / Mac: Safari lo abre directamente en Calendario.
+ *  - Android y computadoras: se descarga y, al abrirlo, el sistema usa la app
+ *    de calendario predeterminada.
+ *
+ * IMPORTANTE: si cambia la fecha, la hora o el lugar, actualizar
  * public/boda-candela-eliel.ics.
  */
-import { eventConfig } from "../config/eventConfig";
 import { isApple } from "./device";
 
-const { novios, lugar } = eventConfig;
-const TITULO = `Boda de ${novios.primero} y ${novios.segundo}`;
-const DESCRIPCION = `${eventConfig.fechaLarga}, ${eventConfig.horaTexto} Dress code: elegante.`;
-const UBICACION = `${lugar.nombre}, ${lugar.direccion}, ${lugar.localidad}`;
+const ICS_FILE = "boda-candela-eliel.ics";
 
-export const icsUrl = `${import.meta.env.BASE_URL}boda-candela-eliel.ics`;
-
-/** Convierte una fecha a formato calendario UTC: 20270220T213000Z */
-function toCalendarDate(date) {
-  return date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-}
-
-export function googleCalendarUrl() {
-  const start = new Date(eventConfig.fechaISO);
-  const end = new Date(start.getTime() + eventConfig.duracionHoras * 3600 * 1000);
-  const params = new URLSearchParams({
-    action: "TEMPLATE",
-    text: TITULO,
-    dates: `${toCalendarDate(start)}/${toCalendarDate(end)}`,
-    details: DESCRIPCION,
-    location: UBICACION,
-  });
-  return `https://calendar.google.com/calendar/render?${params.toString()}`;
-}
-
-/** Enlace principal segun el dispositivo. */
-export function primaryCalendarUrl() {
-  return isApple() ? icsUrl : googleCalendarUrl();
+/**
+ * Atributos del enlace. En Apple no se usa "download": con ese atributo
+ * Safari guardaria el archivo en lugar de abrir Calendario.
+ */
+export function calendarLinkProps() {
+  return {
+    href: `${import.meta.env.BASE_URL}${ICS_FILE}`,
+    download: isApple() ? undefined : ICS_FILE,
+  };
 }
